@@ -833,7 +833,7 @@ table.pal-t tfoot td.r{color:#ffd43b;font-size:var(--fs-lg)}
 
 /* tabla */
 table.loan-t td.nowrap{white-space:nowrap}
-table.loan-t .loan-guide{font-family:var(--font-mono);font-weight:600;color:#a9d1ff;white-space:nowrap}
+table.loan-t .loan-guide{display:inline-block;padding:3px 9px;border-radius:6px;background:#eef4ff;color:#0a1a33;font-weight:800;font-size:var(--fs-sm);letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 table.loan-t tr.loan-devuelto td{opacity:.55}
 table.loan-t tr.loan-pendiente td:first-child{box-shadow:inset 3px 0 0 #ff7a1a}
 table.loan-t tr.loan-parcial td:first-child{box-shadow:inset 3px 0 0 #ffd43b}
