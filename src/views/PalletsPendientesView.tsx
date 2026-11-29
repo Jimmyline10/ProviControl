@@ -259,7 +259,7 @@ export function PalletsPendientesView() {
             <div className="v" style={{ color: 'var(--green)' }}>{devMes}</div><div className="s">pallets que los proveedores se llevaron</div></div>
         </div>
 
-        <div className="loan-grid">
+        <div>
           {/* Saldo por proveedor */}
           <div className="card">
             <div className="card-h"><h3><Icon name="truck" size={16} />Pendientes por proveedor</h3><span className="hint">clic para filtrar</span></div>
@@ -274,14 +274,6 @@ export function PalletsPendientesView() {
             </div> : <div className="empty">No hay pallets pendientes por devolver. 🎉</div>}
           </div>
 
-          {/* Cómo funciona */}
-          <div className="card"><div className="card-h"><h3><Icon name="info" size={16} />Cómo funciona</h3></div>
-            <div className="card-b loan-how">
-              <p><span className="loan-step">1</span>Cuando el proveedor deja pallets, pulse <b>Registrar ingreso</b> con su <b>guía</b>. Queda <span className="loan-tag pendiente">PENDIENTE</span>.</p>
-              <p><span className="loan-step">2</span>Cuando se los lleva, pulse <b>Devolver</b> en la fila. Puede devolver <b>todo o una parte</b>; si es parcial queda <span className="loan-tag parcial">PARCIAL</span>.</p>
-              <p><span className="loan-step">3</span>Al llevarse todo, la guía se cierra como <span className="loan-tag devuelto">DEVUELTO</span>.</p>
-              <p className="loan-legend">Antigüedad: <span className="age g">hasta 7 días</span> <span className="age o">8–15 días</span> <span className="age r">más de 15</span></p>
-            </div></div>
         </div>
 
         <div className="toolbar" style={{ marginTop: 14 }}>

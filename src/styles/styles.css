@@ -819,11 +819,6 @@ table.pal-t tfoot td.r{color:#ffd43b;font-size:var(--fs-lg)}
 .loan-board-r .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
 .loan-board-r .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9f1a,#ffd43b);box-shadow:0 0 10px rgba(255,190,40,.6)}
 
-/* cómo funciona */
-.loan-how p{margin:0 0 10px;font-size:var(--fs-base);color:var(--text-2);line-height:1.6}
-.loan-how b{color:#fff}
-.loan-step{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--primary);color:#fff;font-size:var(--fs-xs);font-weight:700}
-.loan-legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:0!important;font-size:var(--fs-sm)!important}
 
 /* estados y antigüedad */
 .loan-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.04em;white-space:nowrap}
