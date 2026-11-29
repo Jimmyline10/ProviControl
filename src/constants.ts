@@ -6,6 +6,9 @@ export const DAYS_SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
 export const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 export const HOURS = [8, 9, 10, 11, 12, 13, 14]
 
+/** Categorías sugeridas en el formulario de cita (se puede escribir cualquier otra) */
+export const PALLET_CATEGORIES = ['Abarrotes', 'Lácteos', 'Bebidas', 'Limpieza', 'Cuidado personal', 'Snacks y golosinas', 'Conservas', 'Panificación', 'Congelados', 'Papelería y descartables']
+
 export const DEF_CFG: Config = { metaCump: 85, metaPunt: 85, maxAbs: 5, maxImpr: 15, maxDelay: 15, slots: 4 }
 
 export const ST: Record<Status, string> = {
@@ -20,6 +23,7 @@ export const VIEWS: [string, string, string, string][] = [
   ['agenda', 'Agenda', 'calendar', 'Operación'],
   ['bitacora', 'Bitácora', 'clipboard', 'Operación'],
   ['rotulos', 'Rótulos', 'tag', 'Operación'],
+  ['pallets', 'Pallets aprox', 'layers', 'Operación'],
   ['proveedores', 'Proveedores', 'truck', 'Gestión'],
   ['analisis', 'Análisis', 'chart', 'Gestión'],
   ['historial', 'Historial', 'archive', 'Gestión'],

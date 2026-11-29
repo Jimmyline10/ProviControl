@@ -10,6 +10,7 @@ import { BitacoraView } from './views/BitacoraView'
 import { AjustesView } from './views/AjustesView'
 import { AnalisisView } from './views/AnalisisView'
 import { HistorialView } from './views/HistorialView'
+import { PalletsView } from './views/PalletsView'
 import { ProveedoresView } from './views/ProveedoresView'
 import { ResumenView } from './views/ResumenView'
 import { RotulosView } from './views/RotulosView'
@@ -97,6 +98,7 @@ export default function App() {
             : view === 'agenda' ? <AgendaView />
             : view === 'bitacora' ? <BitacoraView />
             : view === 'rotulos' ? <RotulosView />
+            : view === 'pallets' ? <PalletsView />
             : view === 'proveedores' ? <ProveedoresView />
             : view === 'analisis' ? <AnalisisView />
             : view === 'historial' ? <HistorialView />

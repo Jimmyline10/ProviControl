@@ -124,12 +124,13 @@ export function AgendaView() {
                             const a = data.appointments.find(x => x.date === date && x.hour === hr && x.slot === s)
                             return a ? (
                               <button key={s} type="button" className={`slot filled ${a.status}${filtering && !matches(a.provider, a.status) ? ' dim' : ''}`}
-                                title={`${a.provider} · ${fmtShort(a.date)} ${hh(hr)} · Espacio ${s} · ${ST[a.status]}`}
+                                title={`${a.provider} · ${fmtShort(a.date)} ${hh(hr)} · Espacio ${s} · ${ST[a.status]}${a.pallets ? ` · ${a.pallets} pallets aprox.` : ''}${a.category ? ` · ${a.category}` : ''}`}
                                 onClick={() => openDialog({ kind: 'appt-actions', id: a.id })}>
                                 <Icon name="truck" size={13} className="ico" />
                                 <span className="txt"><span className="prov">{a.provider}</span>
                                   <span className="meta">{ST[a.status]}{a.status === 'late' ? ' +' + a.delay + 'm' : ''}
-                                    {a.arrival && a.status !== 'absent' ? ' · ' + a.arrival : ''}</span></span>
+                                    {a.arrival && a.status !== 'absent' ? ' · ' + a.arrival : ''}
+                                    {a.pallets ? ' · ' + a.pallets + ' pal.' : ''}</span></span>
                               </button>
                             ) : (
                               <button key={s} type="button" className="slot" disabled={readOnly} title={`Programar ${DAYS_FULL[di]} ${hh(hr)} · Espacio ${s}`}

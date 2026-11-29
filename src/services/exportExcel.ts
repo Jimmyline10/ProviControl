@@ -1,5 +1,6 @@
 import { DAYS, DAYS_SHORT, HOURS, ST } from '../constants'
 import { bitColumns, bitRows } from '../logic/bitacora'
+import { catOf, countsPallets, palletCategories, palletDays } from '../logic/pallets'
 import { calc, inWeekF, providerStats, apps } from '../logic/indicators'
 import { weeksSeries } from '../logic/summary'
 import { allEvents, HistEvent, stLabel } from '../logic/history'
@@ -55,6 +56,25 @@ export function exportBitacora(data: AppData, week: string) {
     { name: 'Cumplimiento por día', cols: [11, 12, 12, 10, 8, 10, 10, 10, 14, 14], aoa: aoaDias(data, week) },
     { name: 'Proveedores', cols: [30, 8, 10, 8, 10, 10, 12, 16, 14, 13], aoa: aoaProv(data, week) },
   ], `Bitacora_${week}`)
+}
+
+export function exportPallets(data: AppData, week: string) {
+  const days = palletDays(data, week)
+  const det: any[][] = [['Día', 'Fecha', 'Hora', 'Proveedor', 'Categoría', 'Pallets aprox.', 'Estado']]
+  days.forEach(d => {
+    d.items.forEach(a => det.push([d.day, d.date, hh(a.hour), a.provider, catOf(a), a.pallets || '',
+      ST[a.status] + (countsPallets(a) ? '' : ' (no suma)')]))
+    if (d.items.length) det.push(['', '', '', '', 'TOTAL ' + d.day, d.total, ''], [])
+  })
+  const total = days.reduce((s, d) => s + d.total, 0)
+  det.push(['', '', '', '', 'TOTAL SEMANA', total, ''])
+  return writeXlsx([
+    { name: 'Pallets por día', cols: [11, 12, 7, 32, 22, 14, 18], aoa: det },
+    { name: 'Resumen por día', cols: [11, 12, 10, 14], aoa: [['Día', 'Fecha', 'Citas', 'Pallets aprox.'],
+      ...days.map(d => [d.day, d.date, d.items.filter(countsPallets).length, d.total]), ['TOTAL', '', '', total]] },
+    { name: 'Por categoría', cols: [26, 8, 14, 10], aoa: [['Categoría', 'Citas', 'Pallets aprox.', '%'],
+      ...palletCategories(days).map(c => [c.name, c.citas, c.pallets, total ? Math.round((c.pallets / total) * 100) + '%' : '—'])] },
+  ], `Pallets_${week}`)
 }
 
 export function exportAgenda(data: AppData, week: string) {

@@ -7,10 +7,12 @@ import { supabase } from './supabase'
 const toApp = (r: any): Appointment => ({
   id: r.id, provider: r.provider, date: r.date, hour: r.hour, slot: r.slot, status: r.status,
   arrival: r.arrival ?? '', delay: r.delay ?? 0, notes: r.notes ?? '', createdAt: r.created_at ?? '', demo: !!r.demo,
+  pallets: r.pallets ?? 0, category: r.category ?? '',
 })
 const fromApp = (a: Appointment) => ({
   id: a.id, provider: a.provider, date: a.date, hour: a.hour, slot: a.slot, status: a.status,
   arrival: a.arrival, delay: a.delay, notes: a.notes, demo: a.demo,
+  pallets: a.pallets || 0, category: a.category || '',
 })
 const toWalk = (r: any): Walkin => ({
   id: r.id, provider: r.provider, date: r.date, arrival: r.arrival ?? '', notes: r.notes ?? '',
@@ -87,6 +89,7 @@ export function sanitize(p: any): AppData | null {
       id: isUuid(a.id) ? a.id : uid(), provider: a.provider.trim(), date: a.date, hour: +a.hour,
       slot: Math.max(1, +a.slot || 1), status: a.status in ST ? a.status : 'pending',
       arrival: a.arrival || '', delay: +a.delay || 0, notes: a.notes || '', createdAt: a.createdAt || '', demo: !!a.demo,
+      pallets: Math.max(0, Math.round(+a.pallets || 0)), category: typeof a.category === 'string' ? a.category.trim() : '',
     }))
   const walkins = p.walkins
     .filter((w: any) => w && okD(w.date) && typeof w.provider === 'string' && w.provider.trim())

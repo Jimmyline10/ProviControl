@@ -732,3 +732,42 @@ table.bitacora tr.pc td.lo{background:rgba(255,92,92,.22);color:#ffaaaa}
 /* Rol invitado: no puede imprimir ni guardar como PDF desde el navegador */
 @media print{.shell.readonly{display:none!important}}
 .slot:disabled{cursor:default;pointer-events:none}
+
+/* ====== PALLETS APROX ====== */
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.form-2col{grid-template-columns:1fr}}
+.pal-unit{font-size:var(--fs-sm);font-weight:500;color:var(--text-3)}
+.muted{color:var(--text-4)}
+
+/* franja con el total por día */
+.pal-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:16px 8px;margin-bottom:14px}
+.pal-strip-d{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px;border-right:1px solid var(--line-soft)}
+.pal-strip-d:last-child{border-right:0}
+.pal-strip-h{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2);text-align:center}
+.pal-strip-h span{display:block;font-weight:500;color:var(--text-3);text-transform:none;letter-spacing:0}
+.pal-strip-d.today .pal-strip-h{color:var(--accent)}
+.pal-strip-bar{width:34px;height:90px;border-radius:8px;background:rgba(255,255,255,.05);display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--line-soft)}
+.pal-strip-bar i{display:block;width:100%;min-height:2px;background:linear-gradient(180deg,#9ef5c4,var(--accent-2));border-radius:6px 6px 0 0;transition:height .4s ease}
+.pal-strip-v{font-size:var(--fs-2xl);font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.pal-strip-s{font-size:var(--fs-2xs);color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+
+/* tarjetas por día */
+.pal-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.pal-day{overflow:hidden}
+.pal-day.today{border-color:rgba(61,220,132,.55)}
+.pal-day-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-soft);background:rgba(79,155,255,.08)}
+.pal-day-h b{display:block;color:#fff;font-size:var(--fs-md)}
+.pal-day-h span{font-size:var(--fs-xs);color:var(--text-3)}
+.pal-day-tot{text-align:right}
+.pal-day-tot b{font-size:var(--fs-2xl);color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+table.pal-t td,table.pal-t th{padding:8px 12px}
+table.pal-t td.pal-hr{color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap;width:1%}
+table.pal-t tr.pal-absent td{opacity:.5;text-decoration:line-through}
+table.pal-t tfoot td{padding:9px 12px;border-top:1px solid var(--line);background:var(--th-bg);color:var(--text-2);font-size:var(--fs-sm);font-weight:600}
+table.pal-t tfoot td.r{color:var(--accent);font-size:var(--fs-md)}
+
+/* barra de participación por categoría */
+.pal-share{display:flex;align-items:center;gap:10px}
+.pal-share i{display:block;height:8px;min-width:2px;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),#9ef5c4)}
+.pal-share span{font-size:var(--fs-sm);color:var(--text-2);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.pal-strip{grid-template-columns:repeat(3,1fr);row-gap:16px}.pal-strip-d:nth-child(3){border-right:0}}

@@ -1,4 +1,4 @@
-import { HOURS } from '../constants'
+import { HOURS, PALLET_CATEGORIES } from '../constants'
 import type { AppData, Appointment, Config, Walkin } from '../types'
 import { addDays, mondayOf, pad, todayISO } from '../utils/date'
 import { uid } from '../utils/format'
@@ -24,7 +24,8 @@ export function makeDemo(cfg: Config): AppData {
         if (used.has(h + ':' + sl)) continue
         used.add(h + ':' + sl)
         const p = P[Math.floor(rnd() * P.length)], past = date < today || h < nowH
-        let a: Appointment = { id: uid(), provider: p[0], date, hour: h, slot: sl, status: 'pending', arrival: '', delay: 0, notes: '', createdAt: '', demo: true }
+        let a: Appointment = { id: uid(), provider: p[0], date, hour: h, slot: sl, status: 'pending', arrival: '', delay: 0, notes: '', createdAt: '', demo: true,
+          pallets: ((h * 7 + sl * 5 + p[0].length) % 24) + 1, category: PALLET_CATEGORIES[p[0].length % PALLET_CATEGORIES.length] }
         if (past) {
           const x = rnd()
           if (x < p[1]) a = applyArrival(a, 'ontime', `${pad(h)}:00`)
