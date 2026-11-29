@@ -771,3 +771,31 @@ table.pal-t tfoot td.r{color:var(--accent);font-size:var(--fs-md)}
 .pal-share i{display:block;height:8px;min-width:2px;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),#9ef5c4)}
 .pal-share span{font-size:var(--fs-sm);color:var(--text-2);font-variant-numeric:tabular-nums}
 @media(max-width:700px){.pal-strip{grid-template-columns:repeat(3,1fr);row-gap:16px}.pal-strip-d:nth-child(3){border-right:0}}
+
+/* día y hora elegidos en el tablero (formulario de cita) */
+.appt-when{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.4);color:var(--text-2);font-size:var(--fs-md)}
+.appt-when .ico-svg{color:var(--accent);flex-shrink:0}
+.appt-when b{color:#fff}
+/* espacios libres de días pasados: no se puede programar */
+.slot.past{cursor:not-allowed;opacity:.35}
+.slot.past .plus{display:none}
+
+/* ====== TODO EN MAYÚSCULAS (dentro del sistema; el login no se toca) ====== */
+.shell,.shell input,.shell select,.shell textarea,.shell button,.shell option,
+.shell input::placeholder,.shell textarea::placeholder{text-transform:uppercase}
+.shell input[type=email],.shell input[type=password],.shell input[type=url]{text-transform:none}
+
+/* ====== COLORES LLAMATIVOS: CATEGORÍA Y PALLETS ====== */
+.cat-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.03em;white-space:nowrap;
+  background:linear-gradient(135deg,#b04bff,#e040fb);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 12px -2px rgba(224,64,251,.65)}
+.cat-chip.none{background:rgba(255,255,255,.06);color:var(--text-4);border-color:transparent;box-shadow:none;font-weight:500}
+.pal-chip{display:inline-block;min-width:38px;padding:3px 10px;border-radius:8px;text-align:center;font-size:var(--fs-md);font-weight:800;font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,#ffd43b,#ff9f1a);color:#2b1800;box-shadow:0 0 14px -2px rgba(255,190,40,.7)}
+table.pal-t tr.pal-has td{background:rgba(224,64,251,.07)}
+table.pal-t tr.pal-has td:first-child{box-shadow:inset 3px 0 0 #e040fb}
+table.pal-t tfoot td.r{color:#ffd43b;font-size:var(--fs-lg)}
+.pal-day-tot b{color:#ffd43b}
+.pal-strip-v{color:#ffd43b}
+/* número de pallets en la tarjeta de la agenda */
+.slot.filled .ag-pal{margin-left:auto;flex-shrink:0;padding:1px 7px;border-radius:6px;font-size:var(--fs-xs);font-weight:800;
+  background:linear-gradient(135deg,#ffd43b,#ff9f1a);color:#2b1800;box-shadow:0 0 10px -2px rgba(255,190,40,.7)}

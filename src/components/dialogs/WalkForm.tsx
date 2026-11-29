@@ -16,10 +16,10 @@ export function WalkForm({ w }: { w?: Walkin }) {
   const [notes, setNotes] = useState(w?.notes ?? '')
 
   const save = () => {
-    const provider = prov.trim()
+    const provider = prov.trim().toUpperCase()
     if (provider.length < 2) { toast('Escriba el nombre del proveedor.'); return false }
     if (!date || toMin(arr) == null) { toast('Complete el día y la hora de llegada.'); return false }
-    saveWalkin({ id: w?.id ?? uid(), provider, date, arrival: arr, notes: notes.trim(),
+    saveWalkin({ id: w?.id ?? uid(), provider, date, arrival: arr, notes: notes.trim().toUpperCase(),
       createdAt: w?.createdAt ?? new Date().toISOString(), demo: w?.demo ?? false })
     toast(w ? 'Registro actualizado.' : 'Sin cita registrado.')
     setWeek(mondayOf(date))
@@ -32,13 +32,13 @@ export function WalkForm({ w }: { w?: Walkin }) {
       <div className="form-body" style={{ padding: 0 }}>
         <div className="field"><label htmlFor="wProv">Proveedor *</label>
           <input id="wProv" list="provList" maxLength={120} autoComplete="off" autoFocus value={prov}
-            onChange={e => setProv(e.target.value)} placeholder="Nombre del proveedor" /></div>
+            onChange={e => setProv(e.target.value.toUpperCase())} placeholder="Nombre del proveedor" /></div>
         <div className="field"><label htmlFor="wDate">Día *</label>
           <input id="wDate" type="date" value={date} onChange={e => setDate(e.target.value)} /></div>
         <div className="field"><label htmlFor="wArr">Hora de llegada *</label>
           <input id="wArr" type="time" value={arr} onChange={e => setArr(e.target.value)} /></div>
         <div className="field"><label htmlFor="wNotes">Observaciones</label>
-          <textarea id="wNotes" rows={2} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Motivo, incidencia…" /></div>
+          <textarea id="wNotes" rows={2} value={notes} onChange={e => setNotes(e.target.value.toUpperCase())} placeholder="Motivo, incidencia…" /></div>
       </div>
     </Modal>
   )

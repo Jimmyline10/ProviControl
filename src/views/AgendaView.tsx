@@ -3,6 +3,7 @@ import { DAYS, DAYS_FULL, HOURS, ST } from '../constants'
 import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
 import { useUI } from '../context/UIContext'
+import { isPastSlot } from '../logic/appointments'
 import { apps, capacityDay, inWeekF } from '../logic/indicators'
 import { exportAgenda, notifyExport } from '../services/exportExcel'
 import { exportAgendaPdf } from '../services/exportPdf'
@@ -130,10 +131,12 @@ export function AgendaView() {
                                 <span className="txt"><span className="prov">{a.provider}</span>
                                   <span className="meta">{ST[a.status]}{a.status === 'late' ? ' +' + a.delay + 'm' : ''}
                                     {a.arrival && a.status !== 'absent' ? ' · ' + a.arrival : ''}
-                                    {a.pallets ? ' · ' + a.pallets + ' pal.' : ''}</span></span>
+                                    </span></span>
+                                {a.pallets > 0 && <span className="ag-pal">{a.pallets}</span>}
                               </button>
                             ) : (
-                              <button key={s} type="button" className="slot" disabled={readOnly} title={`Programar ${DAYS_FULL[di]} ${hh(hr)} · Espacio ${s}`}
+                              <button key={s} type="button" className={'slot' + (isPastSlot(date, hr) ? ' past' : '')} disabled={readOnly || isPastSlot(date, hr)}
+                                title={isPastSlot(date, hr) ? 'No se puede programar en horas o fechas pasadas' : `Programar ${DAYS_FULL[di]} ${hh(hr)} · Espacio ${s}`}
                                 onClick={() => openDialog({ kind: 'appt-form', pre: { date, hour: hr, slot: s } })}>
                                 <span className="num">#{s}</span><span className="plus">+</span>
                               </button>

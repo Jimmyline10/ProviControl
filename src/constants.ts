@@ -7,7 +7,7 @@ export const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep
 export const HOURS = [8, 9, 10, 11, 12, 13, 14]
 
 /** Categorías sugeridas en el formulario de cita (se puede escribir cualquier otra) */
-export const PALLET_CATEGORIES = ['Abarrotes', 'Lácteos', 'Bebidas', 'Limpieza', 'Cuidado personal', 'Snacks y golosinas', 'Conservas', 'Panificación', 'Congelados', 'Papelería y descartables']
+export const PALLET_CATEGORIES = ['ABARROTES', 'LÁCTEOS', 'BEBIDAS', 'LIMPIEZA', 'CUIDADO PERSONAL', 'SNACKS Y GOLOSINAS', 'CONSERVAS', 'PANIFICACIÓN', 'CONGELADOS', 'PAPELERÍA Y DESCARTABLES']
 
 export const DEF_CFG: Config = { metaCump: 85, metaPunt: 85, maxAbs: 5, maxImpr: 15, maxDelay: 15, slots: 4 }
 

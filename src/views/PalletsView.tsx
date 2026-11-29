@@ -91,13 +91,13 @@ export function PalletsView() {
               <thead><tr><th>Hora</th><th>Proveedor</th><th>Categoría</th><th className="r">Pallets</th></tr></thead>
               <tbody>
                 {d.items.length ? d.items.map(a => (
-                  <tr key={a.id} className={'click' + (countsPallets(a) ? '' : ' pal-absent')}
+                  <tr key={a.id} className={'click' + (countsPallets(a) ? '' : ' pal-absent') + (a.pallets || a.category?.trim() ? ' pal-has' : '')}
                     title={`${a.provider} · ${ST[a.status]}${countsPallets(a) ? '' : ' (no suma al total)'}`}
                     onClick={() => openDialog({ kind: 'appt-actions', id: a.id })}>
                     <td className="pal-hr">{hh(a.hour)}</td>
                     <td className="prov">{a.provider}</td>
-                    <td>{a.category ? <span className="pill b">{a.category}</span> : <span className="pill s">{SIN_CATEGORIA}</span>}</td>
-                    <td className="r">{a.pallets ? <b>{fmtN(a.pallets)}</b> : <span className="muted">—</span>}</td>
+                    <td>{a.category?.trim() ? <span className="cat-chip">{catOf(a)}</span> : <span className="cat-chip none">{SIN_CATEGORIA}</span>}</td>
+                    <td className="r">{a.pallets ? <span className="pal-chip">{fmtN(a.pallets)}</span> : <span className="muted">—</span>}</td>
                   </tr>))
                   : <tr><td colSpan={4} className="empty">Sin citas programadas.</td></tr>}
               </tbody>
@@ -116,7 +116,7 @@ export function PalletsView() {
               const p = total ? Math.round((c.pallets / total) * 100) : 0
               return (
                 <tr key={c.name}>
-                  <td className="prov">{c.name}</td><td className="r">{c.citas}</td><td className="r"><b>{fmtN(c.pallets)}</b></td>
+                  <td><span className={"cat-chip" + (c.name === SIN_CATEGORIA ? " none" : "")}>{c.name}</span></td><td className="r">{c.citas}</td><td className="r">{c.pallets ? <span className="pal-chip">{fmtN(c.pallets)}</span> : <span className="muted">0</span>}</td>
                   <td><div className="pal-share"><i style={{ width: p + '%' }} /><span>{p}%</span></div></td>
                 </tr>)
             }) : <tr><td colSpan={4} className="empty">No hay citas en esta semana.</td></tr>}

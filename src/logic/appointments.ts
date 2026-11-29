@@ -17,9 +17,15 @@ export const slotTaken = (d: AppData, date: string, hour: number, slot: number, 
 export function pickSlot(d: AppData, cfg: Config, date: string, want: string, exceptId?: string) {
   let first = ''
   for (const h of HOURS) for (let s = 1; s <= cfg.slots; s++) {
-    if (slotTaken(d, date, h, s, exceptId)) continue
+    if (slotTaken(d, date, h, s, exceptId) || isPastSlot(date, h)) continue
     if (`${h}:${s}` === want) return want
     if (!first) first = `${h}:${s}`
   }
   return first
+}
+
+/** Un espacio ya pasó si es de un día anterior o, siendo hoy, su hora ya terminó (ej. 09:00–10:00 después de las 10:00). */
+export const isPastSlot = (date: string, hour: number, now = new Date()) => {
+  const t = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+  return date < t || (date === t && hour < now.getHours())
 }

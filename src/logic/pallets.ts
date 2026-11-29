@@ -2,8 +2,8 @@ import { DAYS } from '../constants'
 import type { AppData, Appointment } from '../types'
 import { addDays } from '../utils/date'
 
-export const SIN_CATEGORIA = 'Sin categoría'
-export const catOf = (a: Appointment) => a.category?.trim() || SIN_CATEGORIA
+export const SIN_CATEGORIA = 'SIN CATEGORÍA'
+export const catOf = (a: Appointment) => a.category?.trim().toUpperCase() || SIN_CATEGORIA
 
 /** Las citas marcadas "No llegó" se muestran, pero no suman al total aproximado. */
 export const countsPallets = (a: Appointment) => a.status !== 'absent'
