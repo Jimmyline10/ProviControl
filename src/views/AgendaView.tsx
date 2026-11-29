@@ -59,7 +59,7 @@ export function AgendaView() {
           <div className="ag-title">
             <span className="ag-title-ico"><Icon name="calendar" size={22} /></span>
             <div><h1>Agenda semanal de recepción</h1>
-              <p>{readOnly ? 'Modo invitado · solo lectura. Clic en una cita para ver su detalle' : 'Clic en un espacio libre para programar · clic en una cita para registrar su llegada'}</p></div>
+              <p>{readOnly ? 'Solo lectura · clic en una cita para ver su detalle' : 'Clic en un espacio libre para programar · clic en una cita para registrar su llegada'}</p></div>
           </div>
           <div className="ag-nav">
             <button onClick={() => setWeek(addDays(week, -7))} aria-label="Semana anterior"><Icon name="left" size={16} /></button>
@@ -132,7 +132,6 @@ export function AgendaView() {
                                   <span className="meta">{ST[a.status]}{a.status === 'late' ? ' +' + a.delay + 'm' : ''}
                                     {a.arrival && a.status !== 'absent' ? ' · ' + a.arrival : ''}
                                     </span></span>
-                                {a.pallets > 0 && <span className="ag-pal">{a.pallets}</span>}
                               </button>
                             ) : (
                               <button key={s} type="button" className={'slot' + (isPastSlot(date, hr) ? ' past' : '')} disabled={readOnly || isPastSlot(date, hr)}

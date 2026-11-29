@@ -46,7 +46,7 @@ export function ApptActions({ a }: { a: Appointment }) {
   return (
     <Modal onClose={closeDialog} title={a.provider} sub={<>{fmtShort(a.date)} · {hh(a.hour)} · Espacio {a.slot} · <b>{ST[a.status]}</b>
       {a.arrival ? ' · llegó ' + a.arrival : ''}{a.status === 'late' ? ` (+${a.delay} min)` : ''}</>}>
-      {readOnly ? <p className="note"><span className="readonly-tag">Solo lectura</span>Modo invitado: no puede modificar este registro.</p> : <div className="action-list">
+      {readOnly ? <p className="note"><span className="readonly-tag">Solo lectura</span>No tiene permiso para modificar este registro.</p> : <div className="action-list">
         {acts.map(([l, c, fn]) => <button key={l} type="button" className={'btn ' + c} onClick={() => { closeDialog(); fn() }}>{l}</button>)}
       </div>}
     </Modal>
@@ -63,7 +63,7 @@ export function WalkActions({ w }: { w: Walkin }) {
   ]
   return (
     <Modal onClose={closeDialog} title={w.provider} sub={`Sin cita · ${fmtShort(w.date)} · ${w.arrival || ''}`}>
-      {readOnly ? <p className="note"><span className="readonly-tag">Solo lectura</span>Modo invitado: no puede modificar este registro.</p> : <div className="action-list">
+      {readOnly ? <p className="note"><span className="readonly-tag">Solo lectura</span>No tiene permiso para modificar este registro.</p> : <div className="action-list">
         {acts.map(([l, fn]) => <button key={l} type="button" className="btn light" onClick={() => { closeDialog(); fn() }}>{l}</button>)}
       </div>}
     </Modal>

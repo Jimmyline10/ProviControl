@@ -44,7 +44,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   /** Guarda en Supabase; si falla avisa y vuelve a leer la BD para no mostrar datos falsos. */
   const run = async (op: () => Promise<void>) => {
-    if (readOnly) { toast('Modo invitado: solo lectura.'); reload(); return }
+    if (readOnly) { toast('Solo lectura: no tiene permiso para modificar.'); reload(); return }
     setStatus(s => ({ ...s, saving: true }))
     try { await op(); setStatus({ saving: false, error: '', lastSaved: new Date() }) }
     catch (e: any) { setStatus(s => ({ ...s, saving: false, error: e.message })); toast('No se pudo guardar: ' + e.message); reload() }

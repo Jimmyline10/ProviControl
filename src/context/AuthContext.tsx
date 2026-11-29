@@ -6,8 +6,12 @@ interface Auth {
   session: Session | null
   loading: boolean
   recovering: boolean
-  /** Rol invitado: solo ve, sin editar ni exportar. Se asigna en Supabase (app_metadata.role = 'invitado'). */
+  /** Solo ve, sin editar ni exportar: roles 'invitado' y 'seguridad' (app_metadata.role en Supabase). */
   readOnly: boolean
+  /** Rol seguridad (vigilancia de portería): solo ve la Agenda para dejar pasar a los proveedores programados. */
+  agendaOnly: boolean
+  /** Texto del rol para mostrar debajo del usuario. */
+  roleLabel: string
   signIn: (email: string, password: string, remember: boolean) => Promise<string | null>
   sendReset: (email: string) => Promise<string | null>
   updatePassword: (password: string) => Promise<string | null>
@@ -54,7 +58,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
   const signOut = async () => { await supabase.auth.signOut() }
 
-  const readOnly = session?.user.app_metadata?.role === 'invitado'
+  const role = session?.user.app_metadata?.role
+  const agendaOnly = role === 'seguridad'
+  const readOnly = role === 'invitado' || agendaOnly
+  const roleLabel = agendaOnly ? 'Seguridad · solo agenda' : readOnly ? 'Invitado · solo lectura' : 'Sesión activa'
 
-  return <Ctx.Provider value={{ session, loading, recovering, readOnly, signIn, sendReset, updatePassword, signOut }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ session, loading, recovering, readOnly, agendaOnly, roleLabel, signIn, sendReset, updatePassword, signOut }}>{children}</Ctx.Provider>
 }

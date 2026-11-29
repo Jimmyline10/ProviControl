@@ -796,9 +796,6 @@ table.pal-t tr.pal-has td:first-child{box-shadow:inset 3px 0 0 #e040fb}
 table.pal-t tfoot td.r{color:#ffd43b;font-size:var(--fs-lg)}
 .pal-day-tot b{color:#ffd43b}
 .pal-strip-v{color:#ffd43b}
-/* número de pallets en la tarjeta de la agenda */
-.slot.filled .ag-pal{margin-left:auto;flex-shrink:0;padding:1px 7px;border-radius:6px;font-size:var(--fs-xs);font-weight:800;
-  background:linear-gradient(135deg,#ffd43b,#ff9f1a);color:#2b1800;box-shadow:0 0 10px -2px rgba(255,190,40,.7)}
 
 /* ====== PALLETS PENDIENTES (préstamo de proveedores) ====== */
 .loan-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
