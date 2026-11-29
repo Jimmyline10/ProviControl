@@ -855,3 +855,32 @@ table.loan-t tfoot td{padding:10px 12px;border-top:1px solid var(--line);backgro
 .loan-hist-r{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:var(--fs-sm);color:var(--text-2)}
 .loan-hist-r > span:nth-child(2){flex:1}
 .loan-hist-r b{color:#fff}
+
+/* ====== CONTROL DE RECHAZOS ====== */
+.vh-ico.rej{background:linear-gradient(180deg,#ff6b6b,#d62f35)!important;box-shadow:0 8px 22px -8px rgba(255,92,92,.8)!important}
+.rej-period{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.rej-period > span{font-size:var(--fs-sm);font-weight:700;color:var(--text-2);letter-spacing:.04em}
+.rej-grid{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.rej-grid{grid-template-columns:1fr}}
+.rej-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.rej-bar{background:linear-gradient(90deg,#d62f35,#ff6b6b)!important;box-shadow:0 0 10px rgba(255,92,92,.5)!important}
+.rej-num{min-width:40px;text-align:right;font-weight:800;color:#fff;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+
+/* formulario en 3 columnas */
+.rej-form{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+.rej-form .span2{grid-column:span 2}.rej-form .span3{grid-column:1/-1}
+@media(max-width:700px){.rej-form{grid-template-columns:1fr}.rej-form .span2{grid-column:auto}}
+.rej-form .rej-input{border-color:rgba(255,92,92,.6)!important;font-weight:700;color:#ffb3b3!important}
+.rej-warn,.rej-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:9px;font-size:var(--fs-sm);font-weight:600}
+.rej-warn{background:rgba(255,92,92,.15);border:1px solid rgba(255,92,92,.5);color:#ffb3b3}
+.rej-info{background:rgba(255,154,61,.12);border:1px solid rgba(255,154,61,.4);color:#ffc28a}
+.rej-info b{color:#fff}.rej-info .btn{margin-left:auto}
+
+/* tabla */
+table.rej-t .rej-prod{font-weight:600;color:#fff;max-width:280px}
+.rej-qty{display:inline-block;min-width:38px;padding:3px 9px;border-radius:8px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,#ff6b6b,#d62f35);color:#fff;box-shadow:0 0 12px -2px rgba(255,92,92,.7)}
+.rej-reason{display:inline-block;padding:3px 9px;border-radius:999px;font-size:var(--fs-xs);font-weight:800;white-space:nowrap;
+  color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+table.rej-t tr.rej-bad td{background:rgba(255,92,92,.1)}
+.rej-alert{color:#ff5c5c;margin-left:5px;vertical-align:-2px}

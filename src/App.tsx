@@ -13,6 +13,7 @@ import { HistorialView } from './views/HistorialView'
 import { PalletsPendientesView } from './views/PalletsPendientesView'
 import { PalletsView } from './views/PalletsView'
 import { ProveedoresView } from './views/ProveedoresView'
+import { RechazosView } from './views/RechazosView'
 import { ResumenView } from './views/ResumenView'
 import { RotulosView } from './views/RotulosView'
 import { addDays, fmtShort, mondayOf, pad, todayISO, weekEnd } from './utils/date'
@@ -101,6 +102,7 @@ export default function App() {
             : view === 'rotulos' ? <RotulosView />
             : view === 'pallets' ? <PalletsView />
             : view === 'pallets-pendientes' ? <PalletsPendientesView />
+            : view === 'rechazos' ? <RechazosView />
             : view === 'proveedores' ? <ProveedoresView />
             : view === 'analisis' ? <AnalisisView />
             : view === 'historial' ? <HistorialView />
