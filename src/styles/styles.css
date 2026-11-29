@@ -799,3 +799,64 @@ table.pal-t tfoot td.r{color:#ffd43b;font-size:var(--fs-lg)}
 /* número de pallets en la tarjeta de la agenda */
 .slot.filled .ag-pal{margin-left:auto;flex-shrink:0;padding:1px 7px;border-radius:6px;font-size:var(--fs-xs);font-weight:800;
   background:linear-gradient(135deg,#ffd43b,#ff9f1a);color:#2b1800;box-shadow:0 0 10px -2px rgba(255,190,40,.7)}
+
+/* ====== PALLETS PENDIENTES (préstamo de proveedores) ====== */
+.loan-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+@media(max-width:1000px){.loan-grid{grid-template-columns:1fr}}
+.loan-kpi.due .v{color:#ffd43b;text-shadow:0 0 18px rgba(255,190,40,.45)}
+.loan-setup{display:flex;gap:14px;align-items:flex-start;color:var(--text-2)}
+.loan-setup .ico-svg{color:var(--orange);flex-shrink:0}
+.loan-setup b{color:#fff}.loan-setup p{margin:6px 0 10px}
+
+/* tablero por proveedor */
+.loan-board{display:flex;flex-direction:column;padding:6px 8px 10px;max-height:340px;overflow-y:auto}
+.loan-board-r{display:grid;grid-template-columns:minmax(140px,1.2fr) 2fr auto;gap:12px;align-items:center;width:100%;
+  padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.loan-board-r:hover{background:var(--row-hover)}
+.loan-board-r.on{background:rgba(255,190,40,.1);border-color:rgba(255,190,40,.5)}
+.loan-board-r .n{font-weight:700;color:#fff;font-size:var(--fs-base);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loan-board-r .n small{display:block;font-weight:500;color:var(--text-3);font-size:var(--fs-xs)}
+.loan-board-r .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.loan-board-r .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9f1a,#ffd43b);box-shadow:0 0 10px rgba(255,190,40,.6)}
+
+/* cómo funciona */
+.loan-how p{margin:0 0 10px;font-size:var(--fs-base);color:var(--text-2);line-height:1.6}
+.loan-how b{color:#fff}
+.loan-step{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--primary);color:#fff;font-size:var(--fs-xs);font-weight:700}
+.loan-legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:0!important;font-size:var(--fs-sm)!important}
+
+/* estados y antigüedad */
+.loan-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.loan-tag.pendiente{background:linear-gradient(135deg,#ff7a1a,#ff4d4d);color:#fff;box-shadow:0 0 12px -2px rgba(255,100,40,.7)}
+.loan-tag.parcial{background:linear-gradient(135deg,#ffd43b,#ff9f1a);color:#2b1800;box-shadow:0 0 12px -2px rgba(255,190,40,.7)}
+.loan-tag.devuelto{background:rgba(63,207,106,.18);color:#8ff0ad;border:1px solid rgba(63,207,106,.45)}
+.age{display:inline-block;min-width:32px;padding:2px 8px;border-radius:7px;text-align:center;font-weight:800;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.age.g{background:rgba(63,207,106,.18);color:#8ff0ad}
+.age.o{background:rgba(255,154,61,.22);color:#ffc28a}
+.age.r{background:linear-gradient(135deg,#ff5c5c,#d62f35);color:#fff;box-shadow:0 0 10px -2px rgba(255,92,92,.8)}
+.age.s{background:rgba(255,255,255,.06);color:var(--text-4)}
+
+/* tabla */
+table.loan-t td.nowrap{white-space:nowrap}
+table.loan-t .loan-guide{font-family:var(--font-mono);font-weight:600;color:#a9d1ff;white-space:nowrap}
+table.loan-t tr.loan-devuelto td{opacity:.55}
+table.loan-t tr.loan-pendiente td:first-child{box-shadow:inset 3px 0 0 #ff7a1a}
+table.loan-t tr.loan-parcial td:first-child{box-shadow:inset 3px 0 0 #ffd43b}
+table.loan-t tfoot td{padding:10px 12px;border-top:1px solid var(--line);background:var(--th-bg);color:var(--text-2);font-size:var(--fs-sm);font-weight:600}
+.loan-note-ico{margin-left:6px;color:var(--text-3);vertical-align:-1px}
+.loan-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;white-space:nowrap}
+.icon-btn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--field-border);background:rgba(255,255,255,.04);color:var(--text-2);cursor:pointer}
+.icon-btn:hover{background:rgba(79,155,255,.16);color:#fff}
+.icon-btn.del:hover{background:rgba(255,92,92,.2);border-color:rgba(255,92,92,.55);color:#ffaaaa}
+
+/* diálogo de devolución */
+.loan-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.loan-sum div{padding:10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);text-align:center}
+.loan-sum span{display:block;font-size:var(--fs-xs);color:var(--text-3);font-weight:600}
+.loan-sum b{font-size:var(--fs-2xl);color:#fff;font-variant-numeric:tabular-nums}
+.loan-sum b.due{color:#ffd43b}.loan-sum b.ok{color:var(--green)}
+.loan-hist{border-top:1px dashed var(--line);padding-top:10px}
+.loan-hist-h{font-size:var(--fs-xs);font-weight:700;color:var(--text-3);margin-bottom:8px;letter-spacing:.05em}
+.loan-hist-r{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:var(--fs-sm);color:var(--text-2)}
+.loan-hist-r > span:nth-child(2){flex:1}
+.loan-hist-r b{color:#fff}
