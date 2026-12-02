@@ -867,3 +867,7 @@ table.pal-t tbody.pal-walks tr:not(.pal-sub):not(.pal-walk-h) td{background:rgba
 .pal-edit-info b{color:#fff;font-size:var(--fs-lg)}
 .pal-edit-info > span:not([class]){color:var(--text-3);font-size:var(--fs-sm)}
 .pal-edit-input{font-size:var(--fs-2xl)!important;font-weight:800;text-align:center;height:56px!important;color:#ffd43b!important}
+.pal-closed{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--text-3);font-style:normal;font-size:var(--fs-2xs);font-weight:700}
+.pal-day.past .pal-day-h{background:rgba(255,255,255,.03)}
+.pal-walk-n{color:#ff9a9a;font-weight:700}
+.pal-walk-n small{color:var(--text-3);font-weight:500}

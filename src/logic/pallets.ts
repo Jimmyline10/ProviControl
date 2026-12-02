@@ -3,7 +3,7 @@ import type { AppData, Appointment, Walkin } from '../types'
 import { addDays } from '../utils/date'
 
 export const SIN_CATEGORIA = 'SIN CATEGORÍA'
-export const catOf = (a: Appointment) => a.category?.trim().toUpperCase() || SIN_CATEGORIA
+export const catOf = (x: { category?: string }) => x.category?.trim().toUpperCase() || SIN_CATEGORIA
 
 /** Las citas marcadas "No llegó" se muestran, pero no suman al total aproximado. */
 export const countsPallets = (a: Appointment) => a.status !== 'absent'
@@ -34,14 +34,22 @@ export function palletDays(data: AppData, week: string,
   })
 }
 
-export interface PalletCat { name: string; citas: number; pallets: number }
+export interface PalletCat {
+  name: string
+  citas: number; palletsCita: number
+  walks: number; palletsWalk: number
+  pallets: number
+}
 
-/** Por categoría (solo con cita: las llegadas sin cita no tienen categoría). */
+/** Por categoría: con cita y sin cita por separado y su total. */
 export function palletCategories(days: PalletDay[]): PalletCat[] {
   const m = new Map<string, PalletCat>()
+  const get = (k: string) => m.get(k) ?? { name: k, citas: 0, palletsCita: 0, walks: 0, palletsWalk: 0, pallets: 0 }
   days.flatMap(d => d.items).filter(countsPallets).forEach(a => {
-    const k = catOf(a), e = m.get(k) ?? { name: k, citas: 0, pallets: 0 }
-    e.citas++; e.pallets += a.pallets || 0; m.set(k, e)
+    const e = get(catOf(a)); e.citas++; e.palletsCita += a.pallets || 0; e.pallets += a.pallets || 0; m.set(e.name, e)
+  })
+  days.flatMap(d => d.walks).forEach(w => {
+    const e = get(catOf(w)); e.walks++; e.palletsWalk += w.pallets || 0; e.pallets += w.pallets || 0; m.set(e.name, e)
   })
   return [...m.values()].sort((a, b) => b.pallets - a.pallets || a.name.localeCompare(b.name))
 }

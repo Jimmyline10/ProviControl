@@ -64,7 +64,7 @@ export function exportPallets(data: AppData, week: string) {
   days.forEach(d => {
     d.items.forEach(a => det.push([d.day, d.date, hh(a.hour), a.provider, 'CON CITA', catOf(a), a.pallets || '',
       ST[a.status] + (countsPallets(a) ? '' : ' (no suma)')]))
-    d.walks.forEach(w => det.push([d.day, d.date, w.arrival, w.provider, 'SIN CITA', '', w.pallets || '', 'Llegó sin cita']))
+    d.walks.forEach(w => det.push([d.day, d.date, w.arrival, w.provider, 'SIN CITA', catOf(w), w.pallets || '', 'Llegó sin cita']))
     if (d.items.length || d.walks.length) det.push(
       ['', '', '', '', '', 'Con cita ' + d.day, d.total, ''],
       ['', '', '', '', '', 'Sin cita ' + d.day, d.walkTotal, ''],
@@ -78,9 +78,8 @@ export function exportPallets(data: AppData, week: string) {
       ['Día', 'Fecha', 'Citas', 'Pallets con cita', 'Sin cita', 'Pallets sin cita', 'Total pallets'],
       ...days.map(d => [d.day, d.date, d.items.filter(countsPallets).length, d.total, d.walks.length, d.walkTotal, d.grand]),
       ['TOTAL', '', '', cc, '', sc, total]] },
-    { name: 'Por categoría', cols: [26, 10, 14, 10], aoa: [['Categoría', 'Registros', 'Pallets aprox.', '%'],
-      ...palletCategories(days).map(c => [c.name, c.citas, c.pallets, total ? Math.round((c.pallets / total) * 100) + '%' : '—']),
-      ...(days.some(d => d.walks.length) ? [['SIN CITA', days.reduce((s, d) => s + d.walks.length, 0), sc, total ? Math.round((sc / total) * 100) + '%' : '—']] : [])] },
+    { name: 'Por categoría', cols: [26, 8, 16, 9, 16, 14, 8], aoa: [['Categoría', 'Citas', 'Pallets con cita', 'Sin cita', 'Pallets sin cita', 'Total pallets', '%'],
+      ...palletCategories(days).map(c => [c.name, c.citas, c.palletsCita, c.walks, c.palletsWalk, c.pallets, total ? Math.round((c.pallets / total) * 100) + '%' : '—'])] },
   ], `Pallets_${week}`)
 }
 

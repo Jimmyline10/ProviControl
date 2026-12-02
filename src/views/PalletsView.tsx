@@ -62,10 +62,9 @@ export function PalletsView() {
   const nq = norm(q)
   const days = useMemo(() => palletDays(data, week,
     a => (!nq || norm(a.provider).includes(nq)) && (!cat || catOf(a) === cat),
-    // las llegadas sin cita no tienen categoría: al filtrar por categoría se ocultan
-    w => !cat && (!nq || norm(w.provider).includes(nq))), [data, week, nq, cat])
+    w => (!nq || norm(w.provider).includes(nq)) && (!cat || catOf(w) === cat)), [data, week, nq, cat])
   const allCats = useMemo(() => {
-    const s = new Set(palletDays(data, week).flatMap(d => d.items.map(catOf)))
+    const s = new Set(palletDays(data, week).flatMap(d => [...d.items.map(catOf), ...d.walks.map(catOf)]))
     return [...s].sort((a, b) => a === SIN_CATEGORIA ? 1 : b === SIN_CATEGORIA ? -1 : a.localeCompare(b))
   }, [data, week])
   const cats = palletCategories(days)
@@ -80,7 +79,9 @@ export function PalletsView() {
   const sinDato = days.reduce((s, d) => s + d.sinDato, 0)
   const nCitas = days.reduce((s, d) => s + d.items.filter(countsPallets).length, 0)
   const nWalks = days.reduce((s, d) => s + d.walks.length, 0)
-  const open = (t: Target) => { if (!readOnly) setEdit(t) }
+  /** Los días anteriores a hoy quedan cerrados: ya no se edita su cantidad. */
+  const canEdit = (date: string) => !readOnly && date >= today
+  const open = (t: Target) => { if (canEdit(t.kind === 'appt' ? t.a.date : t.w.date)) setEdit(t) }
 
   return (
     <>
@@ -132,17 +133,17 @@ export function PalletsView() {
       {/* Detalle por día */}
       <div className="pal-days">
         {days.map((d, i) => (
-          <div key={d.date} className={'card pal-day' + (d.date === today ? ' today' : '')}>
+          <div key={d.date} className={'card pal-day' + (d.date === today ? ' today' : '') + (d.date < today ? ' past' : '')}>
             <div className="pal-day-h">
-              <div><b>{DAYS_FULL[i]}</b><span>{fmtShort(d.date)}</span></div>
+              <div><b>{DAYS_FULL[i]}</b><span>{fmtShort(d.date)}{d.date < today && <em className="pal-closed"><Icon name="lock" size={11} />cerrado</em>}</span></div>
               <div className="pal-day-tot"><b>{fmtN(d.grand)}</b><span>{d.walkTotal ? `${fmtN(d.total)} con cita · ${fmtN(d.walkTotal)} sin cita` : 'pallets aprox.'}</span></div>
             </div>
             <div className="tblwrap"><table className="t pal-t">
               <thead><tr><th>Hora</th><th>Proveedor</th><th>Categoría</th><th className="r">Pallets</th></tr></thead>
               <tbody>
                 {d.items.length ? d.items.map(a => (
-                  <tr key={a.id} className={(readOnly ? '' : 'click') + (countsPallets(a) ? '' : ' pal-absent') + (a.pallets || a.category?.trim() ? ' pal-has' : '')}
-                    title={`${a.provider} · ${ST[a.status]}${countsPallets(a) ? '' : ' (no suma al total)'}${readOnly ? '' : ' · clic para ajustar pallets'}`}
+                  <tr key={a.id} className={(canEdit(d.date) ? 'click' : '') + (countsPallets(a) ? '' : ' pal-absent') + (a.pallets || a.category?.trim() ? ' pal-has' : '')}
+                    title={`${a.provider} · ${ST[a.status]}${countsPallets(a) ? '' : ' (no suma al total)'}${canEdit(d.date) ? ' · clic para ajustar pallets' : d.date < today ? ' · día cerrado' : ''}`}
                     onClick={() => open({ kind: 'appt', a })}>
                     <td className="pal-hr">{hh(a.hour)}</td>
                     <td className="prov">{a.provider}</td>
@@ -155,11 +156,11 @@ export function PalletsView() {
               {d.walks.length > 0 && <tbody className="pal-walks">
                 <tr className="pal-walk-h"><td colSpan={4}><span className="walk-chip">SIN CITA</span> ingresos no programados</td></tr>
                 {d.walks.map(w => (
-                  <tr key={w.id} className={readOnly ? '' : 'click'} title={`${w.provider} · sin cita · llegó ${w.arrival}${readOnly ? '' : ' · clic para ajustar pallets'}`}
+                  <tr key={w.id} className={canEdit(d.date) ? 'click' : ''} title={`${w.provider} · sin cita · llegó ${w.arrival}${canEdit(d.date) ? ' · clic para ajustar pallets' : d.date < today ? ' · día cerrado' : ''}`}
                     onClick={() => open({ kind: 'walk', w })}>
                     <td className="pal-hr">{w.arrival || '—'}</td>
                     <td className="prov">{w.provider}</td>
-                    <td><span className="walk-chip soft">SIN CITA</span></td>
+                    <td>{w.category?.trim() ? <span className="cat-chip">{catOf(w)}</span> : <span className="cat-chip none">{SIN_CATEGORIA}</span>}</td>
                     <td className="r">{w.pallets ? <span className="pal-chip walk">{fmtN(w.pallets)}</span> : <span className="muted">—</span>}</td>
                   </tr>))}
                 <tr className="pal-sub walk"><td colSpan={3}>Sin cita · {d.walks.length} ingreso{d.walks.length === 1 ? '' : 's'}</td><td className="r">{fmtN(d.walkTotal)}</td></tr>
@@ -173,28 +174,23 @@ export function PalletsView() {
       <div className="card" style={{ marginTop: 14 }}>
         <div className="card-h"><h3><Icon name="pie" size={16} />Pallets por categoría</h3><span className="hint">semana {fmtShort(week)} – {fmtShort(days[5].date)}</span></div>
         <div className="tblwrap"><table className="t">
-          <thead><tr><th>Categoría</th><th className="r">Registros</th><th className="r">Pallets</th><th style={{ width: '40%' }}>Participación</th></tr></thead>
+          <thead><tr><th>Categoría</th><th className="r">Con cita</th><th className="r">Sin cita</th><th className="r">Total pallets</th><th style={{ width: '34%' }}>Participación</th></tr></thead>
           <tbody>
-            {cats.map(c => {
+            {cats.length ? cats.map(c => {
               const p = total ? Math.round((c.pallets / total) * 100) : 0
               return (
                 <tr key={c.name}>
-                  <td><span className={'cat-chip' + (c.name === SIN_CATEGORIA ? ' none' : '')}>{c.name}</span></td><td className="r">{c.citas}</td>
+                  <td><span className={'cat-chip' + (c.name === SIN_CATEGORIA ? ' none' : '')}>{c.name}</span></td>
+                  <td className="r">{c.citas ? <>{fmtN(c.palletsCita)} <small className="muted">({c.citas})</small></> : <span className="muted">—</span>}</td>
+                  <td className="r">{c.walks ? <span className="pal-walk-n">{fmtN(c.palletsWalk)} <small>({c.walks})</small></span> : <span className="muted">—</span>}</td>
                   <td className="r">{c.pallets ? <span className="pal-chip">{fmtN(c.pallets)}</span> : <span className="muted">0</span>}</td>
                   <td><div className="pal-share"><i style={{ width: p + '%' }} /><span>{p}%</span></div></td>
                 </tr>)
-            })}
-            {nWalks > 0 && (() => {
-              const p = total ? Math.round((sinCita / total) * 100) : 0
-              return <tr><td><span className="walk-chip">SIN CITA</span></td><td className="r">{nWalks}</td>
-                <td className="r">{sinCita ? <span className="pal-chip walk">{fmtN(sinCita)}</span> : <span className="muted">0</span>}</td>
-                <td><div className="pal-share"><i className="walk" style={{ width: p + '%' }} /><span>{p}%</span></div></td></tr>
-            })()}
-            {!cats.length && !nWalks && <tr><td colSpan={4} className="empty">No hay movimiento en esta semana.</td></tr>}
+            }) : <tr><td colSpan={5} className="empty">No hay movimiento en esta semana.</td></tr>}
           </tbody>
         </table></div>
       </div>
-      <p className="note" style={{ marginTop: 10 }}>Las cantidades son aproximadas. Las citas se programan en la Agenda y los ingresos sin cita se registran en la Bitácora. Las citas "No llegó" se muestran tachadas y no suman. Haga clic en una fila para confirmar o ajustar la cantidad de pallets.</p>
+      <p className="note" style={{ marginTop: 10 }}>Las cantidades son aproximadas. Las citas se programan en la Agenda y los ingresos sin cita se registran en la Bitácora. Las citas "No llegó" se muestran tachadas y no suman. Haga clic en una fila para confirmar o ajustar la cantidad de pallets; los días anteriores a hoy quedan cerrados y ya no se pueden editar.</p>
 
       {edit && <PalletEdit t={edit} onClose={() => setEdit(null)} />}
     </>

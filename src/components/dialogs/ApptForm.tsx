@@ -29,7 +29,7 @@ export function ApptForm({ a, pre }: Props) {
   const [notes, setNotes] = useState(a?.notes ?? '')
   const [pallets, setPallets] = useState(a?.pallets ? String(a.pallets) : '')
   const [category, setCategory] = useState(a?.category ?? '')
-  const categories = [...new Set([...PALLET_CATEGORIES, ...data.appointments.map(x => x.category?.trim().toUpperCase()).filter(Boolean)])]
+  const categories = [...new Set([...PALLET_CATEGORIES, ...[...data.appointments, ...data.walkins].map(x => x.category?.trim().toUpperCase()).filter(Boolean)])]
     .sort((x, y) => x.localeCompare(y))
 
   const onDate = (d: string) => { setDate(d); setSlot(pickSlot(data, cfg, d, want, a?.id)) }
