@@ -32,7 +32,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [recovering, setRecovering] = useState(false)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setLoading(false) })
+    supabase.auth.getSession().then(async ({ data }) => {
+      // Se renueva la sesión al abrir la app para traer el rol actual (app_metadata):
+      // así un cambio de rol hecho en Supabase se aplica sin cerrar sesión.
+      if (data.session) {
+        const r = await supabase.auth.refreshSession()
+        setSession(r.data.session ?? data.session)
+      } else setSession(null)
+      setLoading(false)
+    })
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s)
       if (event === 'PASSWORD_RECOVERY') setRecovering(true)

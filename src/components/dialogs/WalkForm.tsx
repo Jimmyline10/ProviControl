@@ -14,13 +14,16 @@ export function WalkForm({ w }: { w?: Walkin }) {
   const [date, setDate] = useState(w?.date ?? todayISO())
   const [arr, setArr] = useState(w?.arrival ?? nowHM())
   const [notes, setNotes] = useState(w?.notes ?? '')
+  const [pallets, setPallets] = useState(w?.pallets ? String(w.pallets) : '')
 
   const save = () => {
     const provider = prov.trim().toUpperCase()
     if (provider.length < 2) { toast('Escriba el nombre del proveedor.'); return false }
     if (!date || toMin(arr) == null) { toast('Complete el día y la hora de llegada.'); return false }
+    const pal = pallets.trim() === '' ? 0 : Number(pallets)
+    if (!Number.isInteger(pal) || pal < 0 || pal > 999) { toast('La cantidad de pallets debe ser un número entero entre 0 y 999.'); return false }
     saveWalkin({ id: w?.id ?? uid(), provider, date, arrival: arr, notes: notes.trim().toUpperCase(),
-      createdAt: w?.createdAt ?? new Date().toISOString(), demo: w?.demo ?? false })
+      createdAt: w?.createdAt ?? new Date().toISOString(), demo: w?.demo ?? false, pallets: pal })
     toast(w ? 'Registro actualizado.' : 'Sin cita registrado.')
     setWeek(mondayOf(date))
   }
@@ -33,10 +36,15 @@ export function WalkForm({ w }: { w?: Walkin }) {
         <div className="field"><label htmlFor="wProv">Proveedor *</label>
           <input id="wProv" list="provList" maxLength={120} autoComplete="off" autoFocus value={prov}
             onChange={e => setProv(e.target.value.toUpperCase())} placeholder="Nombre del proveedor" /></div>
-        <div className="field"><label htmlFor="wDate">Día *</label>
-          <input id="wDate" type="date" value={date} onChange={e => setDate(e.target.value)} /></div>
-        <div className="field"><label htmlFor="wArr">Hora de llegada *</label>
-          <input id="wArr" type="time" value={arr} onChange={e => setArr(e.target.value)} /></div>
+        <div className="form-2col">
+          <div className="field"><label htmlFor="wDate">Día *</label>
+            <input id="wDate" type="date" value={date} onChange={e => setDate(e.target.value)} /></div>
+          <div className="field"><label htmlFor="wArr">Hora de llegada *</label>
+            <input id="wArr" type="time" value={arr} onChange={e => setArr(e.target.value)} /></div>
+        </div>
+        <div className="field"><label htmlFor="wPallets">Cantidad de pallets aprox.</label>
+          <input id="wPallets" type="number" inputMode="numeric" min={0} max={999} step={1} value={pallets}
+            onChange={e => setPallets(e.target.value)} placeholder="Ej. 10" /></div>
         <div className="field"><label htmlFor="wNotes">Observaciones</label>
           <textarea id="wNotes" rows={2} value={notes} onChange={e => setNotes(e.target.value.toUpperCase())} placeholder="Motivo, incidencia…" /></div>
       </div>

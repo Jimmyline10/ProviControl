@@ -10,6 +10,8 @@ export interface Appointment {
 }
 export interface Walkin {
   id: string; provider: string; date: string; arrival: string; notes: string; createdAt: string; demo: boolean
+  /** Cantidad aproximada de pallets (0 = sin dato) */
+  pallets: number
 }
 export interface AppData { appointments: Appointment[]; walkins: Walkin[] }
 export interface Config {

@@ -16,10 +16,14 @@ const fromApp = (a: Appointment) => ({
 })
 const toWalk = (r: any): Walkin => ({
   id: r.id, provider: r.provider, date: r.date, arrival: r.arrival ?? '', notes: r.notes ?? '',
-  createdAt: r.created_at ?? '', demo: !!r.demo,
+  createdAt: r.created_at ?? '', demo: !!r.demo, pallets: r.pallets ?? 0,
 })
+/** ¿La tabla walkins ya tiene la columna pallets? (se ejecutó supabase/walkins_pallets.sql)
+ *  Mientras no se sepa, la columna solo se envía si hay pallets, para no romper el guardado. */
+let walkPalletsCol: boolean | null = null
 const fromWalk = (w: Walkin) => ({
   id: w.id, provider: w.provider, date: w.date, arrival: w.arrival, notes: w.notes, demo: w.demo,
+  ...(walkPalletsCol || w.pallets > 0 ? { pallets: w.pallets || 0 } : {}),
 })
 const ok = <T>(r: { data: T | null; error: { message: string } | null }): T => {
   if (r.error) throw new Error(r.error.message)
@@ -34,8 +38,10 @@ export async function loadAll(): Promise<{ data: AppData; cfg: Config }> {
     supabase.from('settings').select('*').eq('id', 1).maybeSingle(),
   ])
   const s: any = ok(c)
+  const wr = ok(w) as any[]
+  if (wr.length) walkPalletsCol = 'pallets' in wr[0]
   return {
-    data: { appointments: (ok(a) as any[]).map(toApp), walkins: (ok(w) as any[]).map(toWalk) },
+    data: { appointments: (ok(a) as any[]).map(toApp), walkins: wr.map(toWalk) },
     cfg: s ? {
       metaCump: s.meta_cump, metaPunt: s.meta_punt, maxAbs: s.max_abs,
       maxImpr: s.max_impr, maxDelay: s.max_delay, slots: s.slots,
@@ -96,6 +102,7 @@ export function sanitize(p: any): AppData | null {
     .map((w: any): Walkin => ({
       id: isUuid(w.id) ? w.id : uid(), provider: w.provider.trim(), date: w.date,
       arrival: w.arrival || '', notes: w.notes || '', createdAt: w.createdAt || '', demo: !!w.demo,
+      pallets: Math.max(0, Math.round(+w.pallets || 0)),
     }))
   return { appointments, walkins }
 }

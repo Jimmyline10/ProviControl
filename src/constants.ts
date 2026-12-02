@@ -22,7 +22,6 @@ export const VIEWS: [string, string, string, string][] = [
   ['resumen', 'Panel ejecutivo', 'dashboard', 'Operación'],
   ['agenda', 'Agenda', 'calendar', 'Operación'],
   ['bitacora', 'Bitácora', 'clipboard', 'Operación'],
-  ['rotulos', 'Rótulos', 'tag', 'Operación'],
   ['pallets', 'Pallets aprox', 'layers', 'Operación'],
   ['pallets-pendientes', 'Pallets pendientes', 'package', 'Operación'],
   ['rechazos', 'Control de rechazos', 'ban', 'Operación'],

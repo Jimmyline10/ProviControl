@@ -38,7 +38,7 @@ export function makeDemo(cfg: Config): AppData {
       for (let j = 0; j < k; j++) {
         const p = rnd() < .4 ? P[0] : P[Math.floor(rnd() * P.length)], h = pickH()
         if (date === today && h > nowH) continue
-        walkins.push({ id: uid(), provider: p[0], date, arrival: `${pad(h)}:${pad(Math.floor(rnd() * 60))}`, notes: 'Ingreso sin agendar', createdAt: '', demo: true })
+        walkins.push({ id: uid(), provider: p[0], date, arrival: `${pad(h)}:${pad(Math.floor(rnd() * 60))}`, notes: 'Ingreso sin agendar', createdAt: '', demo: true, pallets: (h % 5) + 2 })
       }
     }
   }

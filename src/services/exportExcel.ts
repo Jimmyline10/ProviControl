@@ -60,20 +60,27 @@ export function exportBitacora(data: AppData, week: string) {
 
 export function exportPallets(data: AppData, week: string) {
   const days = palletDays(data, week)
-  const det: any[][] = [['Día', 'Fecha', 'Hora', 'Proveedor', 'Categoría', 'Pallets aprox.', 'Estado']]
+  const det: any[][] = [['Día', 'Fecha', 'Hora', 'Proveedor', 'Tipo', 'Categoría', 'Pallets aprox.', 'Estado']]
   days.forEach(d => {
-    d.items.forEach(a => det.push([d.day, d.date, hh(a.hour), a.provider, catOf(a), a.pallets || '',
+    d.items.forEach(a => det.push([d.day, d.date, hh(a.hour), a.provider, 'CON CITA', catOf(a), a.pallets || '',
       ST[a.status] + (countsPallets(a) ? '' : ' (no suma)')]))
-    if (d.items.length) det.push(['', '', '', '', 'TOTAL ' + d.day, d.total, ''], [])
+    d.walks.forEach(w => det.push([d.day, d.date, w.arrival, w.provider, 'SIN CITA', '', w.pallets || '', 'Llegó sin cita']))
+    if (d.items.length || d.walks.length) det.push(
+      ['', '', '', '', '', 'Con cita ' + d.day, d.total, ''],
+      ['', '', '', '', '', 'Sin cita ' + d.day, d.walkTotal, ''],
+      ['', '', '', '', '', 'TOTAL ' + d.day, d.grand, ''], [])
   })
-  const total = days.reduce((s, d) => s + d.total, 0)
-  det.push(['', '', '', '', 'TOTAL SEMANA', total, ''])
+  const cc = days.reduce((s, d) => s + d.total, 0), sc = days.reduce((s, d) => s + d.walkTotal, 0), total = cc + sc
+  det.push(['', '', '', '', '', 'TOTAL SEMANA', total, ''])
   return writeXlsx([
-    { name: 'Pallets por día', cols: [11, 12, 7, 32, 22, 14, 18], aoa: det },
-    { name: 'Resumen por día', cols: [11, 12, 10, 14], aoa: [['Día', 'Fecha', 'Citas', 'Pallets aprox.'],
-      ...days.map(d => [d.day, d.date, d.items.filter(countsPallets).length, d.total]), ['TOTAL', '', '', total]] },
-    { name: 'Por categoría', cols: [26, 8, 14, 10], aoa: [['Categoría', 'Citas', 'Pallets aprox.', '%'],
-      ...palletCategories(days).map(c => [c.name, c.citas, c.pallets, total ? Math.round((c.pallets / total) * 100) + '%' : '—'])] },
+    { name: 'Pallets por día', cols: [11, 12, 7, 32, 11, 22, 14, 18], aoa: det },
+    { name: 'Resumen por día', cols: [11, 12, 10, 16, 10, 16, 14], aoa: [
+      ['Día', 'Fecha', 'Citas', 'Pallets con cita', 'Sin cita', 'Pallets sin cita', 'Total pallets'],
+      ...days.map(d => [d.day, d.date, d.items.filter(countsPallets).length, d.total, d.walks.length, d.walkTotal, d.grand]),
+      ['TOTAL', '', '', cc, '', sc, total]] },
+    { name: 'Por categoría', cols: [26, 10, 14, 10], aoa: [['Categoría', 'Registros', 'Pallets aprox.', '%'],
+      ...palletCategories(days).map(c => [c.name, c.citas, c.pallets, total ? Math.round((c.pallets / total) * 100) + '%' : '—']),
+      ...(days.some(d => d.walks.length) ? [['SIN CITA', days.reduce((s, d) => s + d.walks.length, 0), sc, total ? Math.round((sc / total) * 100) + '%' : '—']] : [])] },
   ], `Pallets_${week}`)
 }
 
