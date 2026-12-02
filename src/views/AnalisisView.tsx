@@ -8,6 +8,9 @@ import { weeksSeries } from '../logic/summary'
 import { addDays, fmtShort, hh } from '../utils/date'
 import { pct } from '../utils/format'
 import { Icon } from '../components/Icon'
+import { useAuth } from '../context/AuthContext'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportAnalisis } from '../services/reports'
 
 const Bars = ({ rows, meta }: { rows: { l: string; n: number; on: number }[]; meta: number }) => (
   <div className="hbars">{rows.map(x => {
@@ -22,6 +25,7 @@ const Insight = ({ l, v, s, color }: { l: string; v: string; s: string; color?: 
 
 export function AnalisisView() {
   const { data, cfg, week, scope } = useApp()
+  const { readOnly } = useAuth()
   const a = analyze(data, cfg, week, scope)
   const ser = weeksSeries(data, week, 8), labels = ser.map(s => fmtShort(s.w))
   const prev = calc(data, inWeekF(addDays(week, -7))), cur = calc(data, inWeekF(week))
@@ -42,7 +46,7 @@ export function AnalisisView() {
 
   return (
     <>
-      <div className="view-head"><span className="vh-ico"><Icon name="chart" size={24} /></span><div><h1>Análisis estadístico</h1><p>{scopeLabel(scope, week)}. Las tendencias siempre muestran las últimas 8 semanas.</p></div><ScopeSeg /></div>
+      <div className="view-head"><span className="vh-ico"><Icon name="chart" size={24} /></span><div><h1>Análisis estadístico</h1><p>{scopeLabel(scope, week)}. Las tendencias siempre muestran las últimas 8 semanas.</p></div><ScopeSeg />{!readOnly && <ExportButtons build={() => reportAnalisis(data, cfg, week, scope)} />}</div>
       <div className="insights" style={{ marginBottom: 14 }}>
         <Insight l="Hora pico" v={a.peakH < 0 ? '—' : hh(a.peakH)} s={`${a.peakN} movimientos`} />
         <Insight l="Día más cargado" v={a.peakD < 0 ? '—' : DAYS_FULL[a.peakD]} s={`${a.peakDN} movimientos`} />

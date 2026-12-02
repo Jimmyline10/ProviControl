@@ -5,9 +5,10 @@ import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
 import { useUI } from '../context/UIContext'
 import { knownProviders } from '../logic/indicators'
-import { notifyExport } from '../services/exportExcel'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportLoans } from '../services/reports'
 import {
-  ageOf, ageTone, balanceOf, deleteLoan, exportLoans, lastReturnDate, loadLoans, LOAN_ST, LoanReturn, LoanStatus,
+  ageOf, ageTone, balanceOf, deleteLoan, lastReturnDate, loadLoans, LOAN_ST, LoanReturn, LoanStatus,
   MissingTableError, PALLET_TYPES, PalletLoan, parseLoansFile, pendingByProvider, returnedOf, saveLoan, saveLoans, statusOf,
 } from '../services/palletLoans'
 import { fmtShort, nowHM, todayISO } from '../utils/date'
@@ -231,7 +232,7 @@ export function PalletsPendientesView() {
         <p>Pallets prestados por los proveedores: se registran al ingresar con su guía y se cierran cuando el proveedor se los lleva.</p></div>
         {state === 'ok' && <div className="no-print">
           {!readOnly && <><button className="btn primary" onClick={() => setForm({})}><Icon name="plus" size={15} />Registrar ingreso</button>{' '}</>}
-          <button className="btn green" onClick={() => list.length ? notifyExport(exportLoans(list), toast) : toast('Todavía no hay registros para exportar.')}><Icon name="download" size={15} />Exportar Excel</button>{' '}
+          <ExportButtons build={() => list.length ? reportLoans(list) : 'Todavía no hay registros para exportar.'} />{' '}
           {!readOnly && <><button className="btn ghost" onClick={() => fileRef.current?.click()} title="Importar el Excel del Control de Pallets anterior"><Icon name="upload" size={15} />Importar</button>
             <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv" hidden onChange={e => { onImport(e.target.files?.[0]); e.target.value = '' }} /></>}
         </div>}

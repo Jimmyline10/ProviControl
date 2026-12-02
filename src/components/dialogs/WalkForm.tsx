@@ -21,6 +21,7 @@ export function WalkForm({ w }: { w?: Walkin }) {
     .sort((x, y) => x.localeCompare(y))
 
   const save = () => {
+    if (w && w.date < todayISO()) { toast('Este registro es de un día anterior y ya no se puede editar.'); return false }
     const provider = prov.trim().toUpperCase()
     if (provider.length < 2) { toast('Escriba el nombre del proveedor.'); return false }
     if (!date || toMin(arr) == null) { toast('Complete el día y la hora de llegada.'); return false }

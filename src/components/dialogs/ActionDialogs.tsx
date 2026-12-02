@@ -57,13 +57,16 @@ export function WalkActions({ w }: { w: Walkin }) {
   const { removeWalkin } = useApp()
   const { readOnly } = useAuth()
   const { closeDialog, openDialog, confirm } = useUI()
+  /** Un "sin cita" de un día anterior a hoy queda cerrado: ya no se edita (pallets, categoría, etc.). */
+  const closed = w.date < todayISO()
   const acts: [string, () => void][] = [
-    ['✎ Editar registro', () => openDialog({ kind: 'walk-form', id: w.id })],
+    ...(closed ? [] : [['✎ Editar registro', () => openDialog({ kind: 'walk-form', id: w.id })] as [string, () => void]]),
     ['Eliminar', async () => { if (await confirm(`¿Eliminar el registro de ${w.provider}?`, 'Eliminar')) removeWalkin(w.id) }],
   ]
   return (
     <Modal onClose={closeDialog} title={w.provider} sub={`Sin cita · ${fmtShort(w.date)} · ${w.arrival || ''}`}>
       {readOnly ? <p className="note"><span className="readonly-tag">Solo lectura</span>No tiene permiso para modificar este registro.</p> : <div className="action-list">
+        {closed && <p className="note" style={{ margin: 0 }}><span className="readonly-tag">Día cerrado</span>Los registros de días anteriores ya no se pueden editar.</p>}
         {acts.map(([l, fn]) => <button key={l} type="button" className="btn light" onClick={() => { closeDialog(); fn() }}>{l}</button>)}
       </div>}
     </Modal>

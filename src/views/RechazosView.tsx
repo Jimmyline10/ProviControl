@@ -5,9 +5,10 @@ import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
 import { useUI } from '../context/UIContext'
 import { knownProviders } from '../logic/indicators'
-import { notifyExport } from '../services/exportExcel'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportRejections } from '../services/reports'
 import {
-  deleteRejection, exportRejections, groupBy, inconsistent, loadRejections, MissingTableError, parseRejectionsFile,
+  deleteRejection, groupBy, inconsistent, loadRejections, MissingTableError, parseRejectionsFile,
   reasonColor, REASONS, Rejection, saveRejection, saveRejections, UNITS,
 } from '../services/rejections'
 import { fmtShort, todayISO, weekEnd } from '../utils/date'
@@ -193,7 +194,7 @@ export function RechazosView() {
         <p>Productos faltantes, dañados o no conformes rechazados a los proveedores.</p></div>
         {state === 'ok' && <div className="no-print">
           {!readOnly && <><button className="btn primary" onClick={() => setForm({})}><Icon name="plus" size={15} />Nuevo rechazo</button>{' '}</>}
-          <button className="btn green" onClick={() => rows.length ? notifyExport(exportRejections(rows, periodLabel), toast) : toast('No hay registros para exportar en este periodo.')}><Icon name="download" size={15} />Exportar Excel</button>{' '}
+          <ExportButtons build={() => rows.length ? reportRejections(rows, periodLabel) : 'No hay registros para exportar en este periodo.'} />{' '}
           {!readOnly && <><button className="btn ghost" onClick={() => fileRef.current?.click()} title="Importar el Excel del Registro de Rechazos anterior"><Icon name="upload" size={15} />Importar</button>
             <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv" hidden onChange={e => { onImport(e.target.files?.[0]); e.target.value = '' }} /></>}
         </div>}

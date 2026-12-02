@@ -1,5 +1,4 @@
 import { supabase } from './supabase'
-import { writeXlsx } from './exportExcel'
 import { todayISO } from '../utils/date'
 import { uid } from '../utils/format'
 
@@ -82,40 +81,6 @@ export function groupBy(list: Rejection[], key: (r: Rejection) => string): Group
     g.registros++; g.unidades += r.rejected; m.set(k, g)
   })
   return [...m.values()].sort((a, b) => b.unidades - a.unidades || b.registros - a.registros || a.name.localeCompare(b.name))
-}
-
-/* ---------- Excel ---------- */
-
-const dmy = (iso: string) => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}` }
-
-export function exportRejections(list: Rejection[], label: string) {
-  const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))
-  const total = list.reduce((s, r) => s + r.rejected, 0)
-  const count = (m: string) => list.filter(r => r.reason === m).length
-  const registros: any[][] = [
-    ['N°', 'FECHA', 'PROVEEDOR', 'N° GUÍA / FACTURA', 'PRODUCTO', 'CANT. PEDIDA', 'CANT. RECIBIDA', 'CANT. RECHAZADA', 'MOTIVO DE RECHAZO', 'FACTOR', 'RESPONSABLE', 'OBSERVACIONES'],
-    ...sorted.map((r, i) => [i + 1, dmy(r.date), r.provider, r.guide, r.product, r.ordered ?? '', r.received ?? '', r.rejected, r.reason, r.unit, r.responsible, r.notes]),
-  ]
-  const resumen: any[][] = [
-    ['REGISTRO DE RECHAZOS A PROVEEDORES'],
-    ['Periodo: ' + label + ' · Generado: ' + new Date().toLocaleString('es-PE')],
-    [],
-    ['Total registros', list.length],
-    ['Total unid. rechazadas', total],
-    ['Faltantes', count('FALTANTE')],
-    ['Dañados', count('PRODUCTO DAÑADO')],
-    ['Excedente a la OC', count('EXCEDENTE A LA OC')],
-    [],
-    ['POR MOTIVO', 'Registros', 'Unidades'],
-    ...groupBy(list, r => r.reason).map(g => [g.name, g.registros, g.unidades]),
-    [],
-    ['POR PROVEEDOR', 'Registros', 'Unidades'],
-    ...groupBy(list, r => r.provider).map(g => [g.name, g.registros, g.unidades]),
-  ]
-  return writeXlsx([
-    { name: 'Registro Rechazos', cols: [5, 12, 24, 18, 30, 12, 13, 14, 30, 11, 15, 30], aoa: registros },
-    { name: 'Resumen', cols: [36, 12, 12], aoa: resumen },
-  ], `Registro_Rechazos_Proveedores_${todayISO()}`)
 }
 
 /* ---------- Importar el Excel del "Registro de Rechazos" anterior ---------- */

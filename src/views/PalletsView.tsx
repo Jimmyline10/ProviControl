@@ -4,7 +4,8 @@ import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
 import { useUI } from '../context/UIContext'
 import { catOf, countsPallets, palletCategories, palletDays, SIN_CATEGORIA } from '../logic/pallets'
-import { exportPallets, notifyExport } from '../services/exportExcel'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportPallets } from '../services/reports'
 import type { Appointment, Walkin } from '../types'
 import { fmtLong, fmtShort, hh, todayISO } from '../utils/date'
 import { norm } from '../utils/format'
@@ -52,7 +53,6 @@ function PalletEdit({ t, onClose }: { t: Target; onClose: () => void }) {
 
 export function PalletsView() {
   const { data, week } = useApp()
-  const { toast } = useUI()
   const { readOnly } = useAuth()
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('')
@@ -88,7 +88,7 @@ export function PalletsView() {
       <div className="view-head"><span className="vh-ico"><Icon name="layers" size={24} /></span><div><h1>Pallets aproximados</h1>
         <p>Pallets estimados que llegan cada día: los programados en la Agenda (con cita) y los ingresos sin cita de la Bitácora.</p></div>
         {!readOnly && <div className="no-print">
-          <button className="btn green" onClick={() => notifyExport(exportPallets(data, week), toast)}><Icon name="download" size={15} />Exportar a Excel</button>
+          <ExportButtons build={() => reportPallets(data, week)} />
         </div>}
       </div>
 

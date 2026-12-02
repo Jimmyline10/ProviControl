@@ -5,14 +5,15 @@ import { useAuth } from '../context/AuthContext'
 import { useUI } from '../context/UIContext'
 import { bitColumns, bitRows } from '../logic/bitacora'
 import { calc, inWeekF, TCOL, tone } from '../logic/indicators'
-import { exportBitacora, notifyExport } from '../services/exportExcel'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportBitacora } from '../services/reports'
 import { addDays, fmtShort, hh } from '../utils/date'
 import { fmtP, pct } from '../utils/format'
 import { Icon } from '../components/Icon'
 
 export function BitacoraView() {
   const { data, cfg, week } = useApp()
-  const { openDialog, toast } = useUI()
+  const { openDialog } = useUI()
   const { readOnly } = useAuth()
   const cols = useMemo(() => bitColumns(data, week), [data, week])
   const rows = bitRows(cols)
@@ -23,7 +24,7 @@ export function BitacoraView() {
       <div className="view-head"><span className="vh-ico"><Icon name="clipboard" size={24} /></span><div><h1>Bitácora de recepción</h1>
         <p>Registro de lo que realmente llegó, igual que el Excel: con cita a la izquierda, sin cita a la derecha. Solo se muestra el nombre del proveedor.</p></div>
         {!readOnly && <div className="no-print">
-          <button className="btn green" onClick={() => notifyExport(exportBitacora(data, week), toast)}><Icon name="download" size={15} />Exportar a Excel</button>{' '}
+          <ExportButtons build={() => reportBitacora(data, cfg, week)} />{' '}
           <button className="btn ghost" onClick={() => openDialog({ kind: 'walk-form' })}>+ Sin cita</button>
         </div>}
       </div>

@@ -8,7 +8,8 @@ import { calc, capacityDay, delta, inWeekF, providerStats, tone } from '../logic
 import { makeDemo } from '../logic/demo'
 import { buildReport } from '../logic/interpretation'
 import { weeksSeries } from '../logic/summary'
-import { exportExec, notifyExport } from '../services/exportExcel'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportExec } from '../services/reports'
 import { addDays, fmtLong, fmtShort, weekEnd } from '../utils/date'
 import { fmtP, pct } from '../utils/format'
 import { Alerts } from './resumen/Alerts'
@@ -45,7 +46,7 @@ export function ResumenView() {
         <p>Semana del {fmtLong(week)} al {fmtLong(weekEnd(week))}. Los porcentajes comparan contra la semana anterior.</p></div>
         {!readOnly && <div className="view-actions no-print">
           <button className="btn ghost" onClick={() => window.print()}><Icon name="printer" size={15} />Imprimir</button>
-          <button className="btn primary" onClick={() => notifyExport(exportExec(data, cfg, week), toast)}><Icon name="download" size={15} />Exportar a Excel</button>
+          <ExportButtons build={() => reportExec(data, cfg, week)} />
         </div>}</div>
       {empty && (readOnly ? <div className="banner"><span><b>Aún no hay datos registrados.</b></span></div>
         : <div className="banner"><span><b>Aún no hay datos.</b> Programe su primera cita en <a href="#agenda">Agenda</a>, o cargue datos de ejemplo para explorar todas las ventanas.</span>

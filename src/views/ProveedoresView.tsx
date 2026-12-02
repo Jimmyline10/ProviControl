@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { ScopeSeg } from '../components/ScopeSeg'
 import { useApp } from '../context/AppContext'
 import { useUI } from '../context/UIContext'
+import { useAuth } from '../context/AuthContext'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportProveedores } from '../services/reports'
 import { level, providerStats, ProviderStat, scopeFilter, scopeLabel } from '../logic/indicators'
 import { fmtShort } from '../utils/date'
 import { fmtP, norm } from '../utils/format'
@@ -17,6 +20,7 @@ const COLS: [SortKey, string, string][] = [
 export function ProveedoresView() {
   const { data, cfg, week, scope } = useApp()
   const { openDialog } = useUI()
+  const { readOnly } = useAuth()
   const [sort, setSort] = useState<{ k: SortKey; d: 1 | -1 }>({ k: 'total', d: -1 })
   const [q, setQ] = useState('')
 
@@ -32,7 +36,7 @@ export function ProveedoresView() {
 
   return (
     <>
-      <div className="view-head"><span className="vh-ico"><Icon name="truck" size={24} /></span><div><h1>Proveedores</h1><p>Comportamiento de cada proveedor en el periodo: {scopeLabel(scope, week)}.</p></div><ScopeSeg /></div>
+      <div className="view-head"><span className="vh-ico"><Icon name="truck" size={24} /></span><div><h1>Proveedores</h1><p>Comportamiento de cada proveedor en el periodo: {scopeLabel(scope, week)}.</p></div><ScopeSeg />{!readOnly && <ExportButtons build={() => reportProveedores(data, cfg, week, scope)} />}</div>
       <div className="insights" style={{ marginBottom: 14 }}>
         <div className="insight-card"><div className="l">Proveedores</div><div className="v">{list.length}</div><div className="s">con movimiento en el periodo</div></div>
         <div className="insight-card"><div className="l">Excelentes</div><div className="v" style={{ color: 'var(--green)' }}>{count('g')}</div><div className="s">cumplimiento ≥ {cfg.metaCump}%</div></div>

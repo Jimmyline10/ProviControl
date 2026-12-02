@@ -5,7 +5,8 @@ import { useAuth } from '../context/AuthContext'
 import { useUI } from '../context/UIContext'
 import { isPastSlot } from '../logic/appointments'
 import { apps, capacityDay, inWeekF } from '../logic/indicators'
-import { exportAgenda, notifyExport } from '../services/exportExcel'
+import { ExportButtons } from '../components/ExportButtons'
+import { reportAgenda } from '../services/reports'
 import { exportAgendaPdf } from '../services/exportPdf'
 import { addDays, fmtShort, hh, mondayOf, todayISO, weekEnd } from '../utils/date'
 import { fmtP, pct } from '../utils/format'
@@ -22,7 +23,7 @@ const ESTADOS: Status[] = ['pending', 'ontime', 'late', 'absent']
 
 export function AgendaView() {
   const { data, cfg, week, setWeek } = useApp()
-  const { openDialog, toast } = useUI()
+  const { openDialog } = useUI()
   const { readOnly } = useAuth()
   const [fProv, setFProv] = useState('')
   const [fEst, setFEst] = useState<'' | Status>('')
@@ -44,11 +45,9 @@ export function AgendaView() {
   const weekTotal = perDay.reduce((n, d) => n + d.n, 0)
   const nMatch = filtering ? data.appointments.filter(a => inW(a.date) && matches(a.provider, a.status)).length : 0
 
-  const onExport = () => notifyExport(exportAgenda(data, week), toast)
   const onPdf = () => {
     const label = [fProv && 'Proveedor: ' + fProv, fEst && 'Estado: ' + ST[fEst], fTurno !== 'all' && 'Turno: ' + TURNOS[fTurno][0]].filter(Boolean).join(' · ')
-    exportAgendaPdf(data, cfg, week, { hours, match: a => matches(a.provider, a.status), filterLabel: label })
-      .then(() => toast('PDF exportado.'), () => toast('No se pudo generar el PDF. Revise su conexión e intente de nuevo.'))
+    return exportAgendaPdf(data, cfg, week, { hours, match: a => matches(a.provider, a.status), filterLabel: label })
   }
   const resetFilters = () => { setFProv(''); setFEst(''); setFTurno('all') }
 
@@ -73,8 +72,7 @@ export function AgendaView() {
           <button className="btn green sm" onClick={() => openDialog({ kind: 'pick' })}><Icon name="checkCircle" size={14} />Registrar llegada</button>
           <button className="btn ghost sm" onClick={() => openDialog({ kind: 'walk-form' })}><Icon name="truck" size={14} />Sin cita</button></>}
           <span className="ag-occ">{cfg.slots} espacios por hora · Ocupación semanal <b>{fmtP(pct(apps(data, inW).length, cap * 6))}</b></span>
-          {!readOnly && <><button className="btn ghost sm" onClick={onExport}><Icon name="download" size={14} />Exportar Excel</button>
-          <button className="btn ghost sm" onClick={onPdf}><Icon name="fileText" size={14} />Exportar PDF</button></>}
+          {!readOnly && <ExportButtons sm build={() => reportAgenda(data, cfg, week)} pdf={onPdf} />}
         </div>
 
         <div className="ag-filters">

@@ -1,5 +1,4 @@
 import { supabase } from './supabase'
-import { writeXlsx } from './exportExcel'
 import { parse, todayISO } from '../utils/date'
 import { uid } from '../utils/format'
 
@@ -89,42 +88,6 @@ export function pendingByProvider(list: PalletLoan[]): LoanProvider[] {
     e.guias++; e.pallets += balanceOf(l); e.oldest = Math.max(e.oldest, ageOf(l)); m.set(l.provider, e)
   })
   return [...m.values()].sort((a, b) => b.pallets - a.pallets || a.provider.localeCompare(b.provider))
-}
-
-/* ---------- Excel ---------- */
-
-const dmy = (iso: string) => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}` }
-
-export function exportLoans(list: PalletLoan[]) {
-  const sorted = [...list].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))
-  const pend = list.filter(l => balanceOf(l) > 0)
-  const prov = pendingByProvider(list)
-  const resumen: any[][] = [
-    ['CONTROL DE PALLETS — PALLETS PENDIENTES'],
-    ['Generado: ' + new Date().toLocaleString('es-PE')],
-    [],
-    ['PALLETS POR DEVOLVER', 'GUÍAS PENDIENTES', 'PROVEEDORES CON PENDIENTES', 'PALLETS DEVUELTOS (TOTAL)'],
-    [pend.reduce((s, l) => s + balanceOf(l), 0), pend.length, prov.length, list.reduce((s, l) => s + returnedOf(l), 0)],
-    [],
-    ['PENDIENTES POR PROVEEDOR'],
-    ['Proveedor', 'Guías', 'Pallets por devolver', 'Días del más antiguo'],
-    ...(prov.length ? prov.map(p => [p.provider, p.guias, p.pallets, p.oldest]) : [['Sin pallets pendientes']]),
-  ]
-  const registros: any[][] = [
-    ['Fecha ingreso', 'Hora', 'Guía', 'Proveedor', 'Cantidad', 'Devueltos', 'Saldo', 'Tipo de pallet', 'Responsable', 'Observaciones', 'Estado', 'Última devolución', 'Días'],
-    ...sorted.map(l => [dmy(l.date), l.time, l.guide, l.provider, l.qty, returnedOf(l), balanceOf(l), l.palletType, l.responsible, l.notes,
-      LOAN_ST[statusOf(l)], dmy(lastReturnDate(l)), ageOf(l)]),
-  ]
-  const devol: any[][] = [
-    ['Fecha devolución', 'Hora', 'Guía', 'Proveedor', 'Pallets devueltos', 'Entregado por', 'Observación'],
-    ...sorted.flatMap(l => l.returns.map(r => [dmy(r.date), r.time, l.guide, l.provider, r.qty, r.by, r.notes]))
-      .sort((a, b) => String(b[0]).split('/').reverse().join('').localeCompare(String(a[0]).split('/').reverse().join(''))),
-  ]
-  return writeXlsx([
-    { name: 'Resumen', cols: [30, 18, 26, 24], aoa: resumen },
-    { name: 'Registros', cols: [12, 7, 14, 26, 9, 10, 8, 15, 16, 30, 11, 15, 6], aoa: registros },
-    { name: 'Devoluciones', cols: [15, 7, 14, 26, 15, 16, 30], aoa: devol },
-  ], `Pallets_pendientes_${todayISO()}`)
 }
 
 /* ---------- Importar el Excel del "Control de Pallets" anterior (hoja Registros) ---------- */
