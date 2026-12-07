@@ -26,6 +26,7 @@ export const VIEWS: [string, string, string, string][] = [
   ['pallets-pendientes', 'Pallets pendientes', 'package', 'Operación'],
   ['rechazos', 'Control de rechazos', 'ban', 'Operación'],
   ['proveedores', 'Proveedores', 'truck', 'Gestión'],
+  ['docktime', 'Gestión de proveedores · DockTime', 'handshake', 'Gestión'],
   ['analisis', 'Análisis', 'chart', 'Gestión'],
   ['historial', 'Historial', 'archive', 'Gestión'],
   ['ajustes', 'Datos y ajustes', 'settings', 'Sistema'],

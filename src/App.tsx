@@ -13,6 +13,7 @@ import { HistorialView } from './views/HistorialView'
 import { PalletsPendientesView } from './views/PalletsPendientesView'
 import { PalletsView } from './views/PalletsView'
 import { ProveedoresView } from './views/ProveedoresView'
+import { DockTimeView } from './views/DockTimeView'
 import { RechazosView } from './views/RechazosView'
 import { ResumenView } from './views/ResumenView'
 import { addDays, fmtShort, mondayOf, pad, todayISO, weekEnd } from './utils/date'
@@ -106,6 +107,7 @@ export default function App() {
             : view === 'pallets-pendientes' ? <PalletsPendientesView />
             : view === 'rechazos' ? <RechazosView />
             : view === 'proveedores' ? <ProveedoresView />
+            : view === 'docktime' ? <DockTimeView />
             : view === 'analisis' ? <AnalisisView />
             : view === 'historial' ? <HistorialView />
             : view === 'ajustes' ? <AjustesView />
