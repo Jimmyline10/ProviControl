@@ -34,8 +34,8 @@ export async function GET(request) {
   if (!user?.id) return json({ error: 'Sesión no válida. Vuelva a iniciar sesión.' }, 401)
   if (user.app_metadata?.role === 'seguridad') return json({ error: 'Su rol no tiene acceso a este módulo.' }, 403)
 
-  const base = (process.env.DOCKTIME_API_URL || '').replace(/\/+$/, '')
-  const key = process.env.DOCKTIME_API_KEY
+  const base = (process.env.DOCKTIME_API_URL || '').trim().replace(/\/+$/, '')
+  const key = (process.env.DOCKTIME_API_KEY || '').trim()
   if (!base.startsWith('https://') || !key) return json({ error: 'La conexión con DockTime no está configurada.' }, 503)
 
   const sp = new URL(request.url).searchParams
